@@ -1,0 +1,104 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  DEPENDENCIAS DEL ASISTENTE MÉDICO VIRTUAL
+# ═══════════════════════════════════════════════════════════════════════
+
+# Primero: Actualizar herramientas base
+pip>=23.0
+setuptools>=65.0
+wheel>=0.38.0
+
+# ───────────────────────────────────────────────────────────────────────
+#  SERVICIOS DE VOZ
+# ───────────────────────────────────────────────────────────────────────
+# Whisper para Speech-to-Text
+# NOTA: Si da error, instala manualmente con:
+#   pip install git+https://github.com/openai/whisper.git
+openai-whisper
+
+# TTS (Text-to-Speech)
+pyttsx3==2.90
+
+# Audio processing (opcional)
+# pyaudio==0.2.14  # Comentado - puede dar problemas en Windows
+soundfile==0.12.1
+# sounddevice==0.4.6  # Comentado - opcional
+
+# ───────────────────────────────────────────────────────────────────────
+#  OCR Y PROCESAMIENTO DE DOCUMENTOS
+# ───────────────────────────────────────────────────────────────────────
+pytesseract==0.3.10
+Pillow==10.2.0
+pdf2image==1.17.0
+
+# ───────────────────────────────────────────────────────────────────────
+#  BASE DE DATOS VECTORIAL Y EMBEDDINGS
+# ───────────────────────────────────────────────────────────────────────
+chromadb==0.4.22
+sentence-transformers==2.3.1
+langchain==0.1.6
+langchain-community==0.0.19
+
+# ───────────────────────────────────────────────────────────────────────
+#  LLM - GOOGLE GEMINI
+# ───────────────────────────────────────────────────────────────────────
+google-generativeai>=0.8.0
+
+# ───────────────────────────────────────────────────────────────────────
+#  TELEGRAM BOT
+# ───────────────────────────────────────────────────────────────────────
+python-telegram-bot==20.8
+
+# ───────────────────────────────────────────────────────────────────────
+#  WEBHOOK Y SERVIDOR
+# ───────────────────────────────────────────────────────────────────────
+flask==3.0.1
+flask-cors==4.0.0
+requests==2.31.0
+
+# ───────────────────────────────────────────────────────────────────────
+#  UTILIDADES
+# ───────────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+
+# ───────────────────────────────────────────────────────────────────────
+#  DIALOGFLOW (OPCIONAL)
+# ───────────────────────────────────────────────────────────────────────
+google-cloud-dialogflow==2.26.0
+google-auth==2.27.0
+
+# ═══════════════════════════════════════════════════════════════════════
+#  NOTAS DE INSTALACIÓN
+# ═══════════════════════════════════════════════════════════════════════
+#
+# INSTALACIÓN RECOMENDADA:
+# ------------------------
+# 1. Crear entorno virtual:
+#    python -m venv venv
+#    venv\Scripts\activate  (Windows)
+#    source venv/bin/activate  (Linux/Mac)
+#
+# 2. Actualizar pip:
+#    pip install --upgrade pip setuptools wheel
+#
+# 3. Instalar dependencias:
+#    pip install -r requirements.txt
+#
+# SI WHISPER DA ERROR:
+# -------------------
+# Instala manualmente con:
+#    pip install git+https://github.com/openai/whisper.git
+#
+# O usa una versión anterior:
+#    pip install openai-whisper==20230314
+#
+# SI PYAUDIO DA ERROR (Windows):
+# ------------------------------
+# Es opcional, el sistema funciona sin él.
+# Si quieres instalarlo:
+# 1. Descarga wheel desde:
+#    https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio
+# 2. pip install PyAudio‑0.2.14‑cp39‑cp39‑win_amd64.whl
+#
+# ═══════════════════════════════════════════════════════════════════════

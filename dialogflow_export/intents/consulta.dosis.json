@@ -1,0 +1,53 @@
+{
+  "id": "00000000-0000-0000-0000-000000000020",
+  "name": "consulta.dosis",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "consulta.dosis",
+      "affectedContexts": [
+        {
+          "name": "consulta-dosis-followup",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [
+        {
+          "id": "00000000-0000-0000-0000-000000000021",
+          "required": false,
+          "dataType": "@medicamento",
+          "name": "medicamento",
+          "value": "$medicamento",
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": [],
+          "isList": false
+        }
+      ],
+      "messages": [
+        {
+          "type": 0,
+          "lang": "es",
+          "speech": [
+            "Consultando la dosis recomendada del medicamento.",
+            "Buscando información sobre la dosificación."
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": true,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

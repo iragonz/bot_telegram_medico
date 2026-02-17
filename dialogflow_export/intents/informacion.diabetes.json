@@ -1,0 +1,39 @@
+{
+  "id": "00000000-0000-0000-0000-000000000090",
+  "name": "informacion.diabetes",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "informacion.diabetes",
+      "affectedContexts": [
+        {
+          "name": "informacion-diabetes-followup",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": 0,
+          "lang": "es",
+          "speech": [
+            "Consultando información sobre diabetes.",
+            "Buscando datos sobre manejo de diabetes."
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": true,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

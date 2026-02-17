@@ -1,0 +1,118 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-000000000022",
+    "data": [
+      {
+        "text": "cuál es la dosis de ",
+        "userDefined": false
+      },
+      {
+        "text": "paracetamol",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000023",
+    "data": [
+      {
+        "text": "cuánto ",
+        "userDefined": false
+      },
+      {
+        "text": "ibuprofeno",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      },
+      {
+        "text": " debo tomar",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000024",
+    "data": [
+      {
+        "text": "qué cantidad de ",
+        "userDefined": false
+      },
+      {
+        "text": "aspirina",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      },
+      {
+        "text": " puedo tomar",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000025",
+    "data": [
+      {
+        "text": "dosis recomendada de ",
+        "userDefined": false
+      },
+      {
+        "text": "amoxicilina",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000026",
+    "data": [
+      {
+        "text": "cada cuánto tomo ",
+        "userDefined": false
+      },
+      {
+        "text": "omeprazol",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000027",
+    "data": [
+      {
+        "text": "cómo debo dosificar el ",
+        "userDefined": false
+      },
+      {
+        "text": "diclofenaco",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  }
+]

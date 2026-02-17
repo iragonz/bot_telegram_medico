@@ -1,0 +1,53 @@
+{
+  "id": "00000000-0000-0000-0000-000000000070",
+  "name": "sintoma.dolor",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "sintoma.dolor",
+      "affectedContexts": [
+        {
+          "name": "sintoma-dolor-followup",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [
+        {
+          "id": "00000000-0000-0000-0000-000000000071",
+          "required": false,
+          "dataType": "@sys.any",
+          "name": "parte_cuerpo",
+          "value": "$parte_cuerpo",
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": [],
+          "isList": false
+        }
+      ],
+      "messages": [
+        {
+          "type": 0,
+          "lang": "es",
+          "speech": [
+            "Analizando síntomas de dolor.",
+            "Consultando información sobre el dolor."
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": true,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

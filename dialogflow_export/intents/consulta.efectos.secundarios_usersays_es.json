@@ -1,0 +1,114 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-000000000032",
+    "data": [
+      {
+        "text": "qué efectos secundarios tiene el ",
+        "userDefined": false
+      },
+      {
+        "text": "paracetamol",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000033",
+    "data": [
+      {
+        "text": "efectos adversos de la ",
+        "userDefined": false
+      },
+      {
+        "text": "aspirina",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000034",
+    "data": [
+      {
+        "text": "el ",
+        "userDefined": false
+      },
+      {
+        "text": "ibuprofeno",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      },
+      {
+        "text": " tiene efectos secundarios",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000035",
+    "data": [
+      {
+        "text": "qué problemas puede causar la ",
+        "userDefined": false
+      },
+      {
+        "text": "amoxicilina",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000036",
+    "data": [
+      {
+        "text": "contraindicaciones del ",
+        "userDefined": false
+      },
+      {
+        "text": "omeprazol",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000037",
+    "data": [
+      {
+        "text": "es peligroso tomar ",
+        "userDefined": false
+      },
+      {
+        "text": "diclofenaco",
+        "alias": "medicamento",
+        "meta": "@medicamento",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "value": "paracetamol",
+    "synonyms": [
+      "paracetamol",
+      "acetaminofén",
+      "acetaminofeno",
+      "tylenol",
+      "panadol"
+    ]
+  },
+  {
+    "value": "ibuprofeno",
+    "synonyms": [
+      "ibuprofeno",
+      "advil",
+      "motrin",
+      "nurofen"
+    ]
+  },
+  {
+    "value": "aspirina",
+    "synonyms": [
+      "aspirina",
+      "ácido acetilsalicílico",
+      "AAS",
+      "bayer"
+    ]
+  },
+  {
+    "value": "amoxicilina",
+    "synonyms": [
+      "amoxicilina",
+      "amoxil",
+      "amoxicilina trihidratada"
+    ]
+  },
+  {
+    "value": "omeprazol",
+    "synonyms": [
+      "omeprazol",
+      "prilosec",
+      "losec"
+    ]
+  },
+  {
+    "value": "diclofenaco",
+    "synonyms": [
+      "diclofenaco",
+      "voltaren",
+      "diclofenac"
+    ]
+  },
+  {
+    "value": "loratadina",
+    "synonyms": [
+      "loratadina",
+      "claritin",
+      "loratadine"
+    ]
+  },
+  {
+    "value": "metformina",
+    "synonyms": [
+      "metformina",
+      "glucofage",
+      "metformin"
+    ]
+  },
+  {
+    "value": "atorvastatina",
+    "synonyms": [
+      "atorvastatina",
+      "lipitor",
+      "atorvastatin"
+    ]
+  },
+  {
+    "value": "losartán",
+    "synonyms": [
+      "losartán",
+      "losartan",
+      "cozaar"
+    ]
+  },
+  {
+    "value": "salbutamol",
+    "synonyms": [
+      "salbutamol",
+      "albuterol",
+      "ventolin"
+    ]
+  },
+  {
+    "value": "prednisona",
+    "synonyms": [
+      "prednisona",
+      "prednisone",
+      "deltasone"
+    ]
+  },
+  {
+    "value": "ciprofloxacino",
+    "synonyms": [
+      "ciprofloxacino",
+      "ciprofloxacin",
+      "cipro"
+    ]
+  },
+  {
+    "value": "ranitidina",
+    "synonyms": [
+      "ranitidina",
+      "zantac",
+      "ranitidine"
+    ]
+  },
+  {
+    "value": "naproxeno",
+    "synonyms": [
+      "naproxeno",
+      "naproxen",
+      "aleve"
+    ]
+  }
+]

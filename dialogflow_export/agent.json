@@ -1,0 +1,30 @@
+{
+  "description": "Asistente Médico Virtual - Proporciona información médica básica, primeros auxilios y detección de emergencias",
+  "language": "es",
+  "shortDescription": "Asistente médico para consultas básicas de salud",
+  "examples": "¿Qué es el paracetamol?\n¿Cuál es la dosis de ibuprofeno?\n¿Qué hago si me quemo?",
+  "linkToDocs": "",
+  "disableInteractionLogs": false,
+  "disableStackdriverLogs": true,
+  "defaultTimezone": "America/Mexico_City",
+  "webhook": {
+    "url": "",
+    "username": "",
+    "headers": {},
+    "available": true,
+    "useForDomains": false,
+    "cloudFunctionsEnabled": false,
+    "cloudFunctionsInitialized": false
+  },
+  "isPrivate": true,
+  "mlMinConfidence": 0.3,
+  "supportedLanguages": [
+    "es"
+  ],
+  "onePlatformApiVersion": "v2",
+  "analyzeQueryTextSentiment": false,
+  "enabledKnowledgeBaseNames": [],
+  "knowledgeServiceConfidenceAdjustment": -0.4,
+  "dialogBuilderMode": false,
+  "baseActionPackagesUrl": ""
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-000000000072",
+    "data": [
+      {
+        "text": "me duele la ",
+        "userDefined": false
+      },
+      {
+        "text": "cabeza",
+        "alias": "parte_cuerpo",
+        "meta": "@sys.any",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000073",
+    "data": [
+      {
+        "text": "tengo dolor de ",
+        "userDefined": false
+      },
+      {
+        "text": "estómago",
+        "alias": "parte_cuerpo",
+        "meta": "@sys.any",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000074",
+    "data": [
+      {
+        "text": "siento dolor en la ",
+        "userDefined": false
+      },
+      {
+        "text": "espalda",
+        "alias": "parte_cuerpo",
+        "meta": "@sys.any",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000075",
+    "data": [
+      {
+        "text": "me duele mucho el ",
+        "userDefined": false
+      },
+      {
+        "text": "pecho",
+        "alias": "parte_cuerpo",
+        "meta": "@sys.any",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000076",
+    "data": [
+      {
+        "text": "dolor en las ",
+        "userDefined": false
+      },
+      {
+        "text": "articulaciones",
+        "alias": "parte_cuerpo",
+        "meta": "@sys.any",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000077",
+    "data": [
+      {
+        "text": "qué hago para el dolor de ",
+        "userDefined": false
+      },
+      {
+        "text": "garganta",
+        "alias": "parte_cuerpo",
+        "meta": "@sys.any",
+        "userDefined": true
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  }
+]

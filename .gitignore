@@ -1,0 +1,54 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Databases
+chroma_db/
+*.db
+*.sqlite
+
+# Google Cloud credentials
+*service-account*.json
+credentials.json
+dialogflow-credentials.json
+*-credentials.json
+
+# Documents and data
+documents/
+processed_documents/
+*.pdf
+*.png
+*.jpg
+
+# Audio files
+*.wav
+*.mp3
+*.ogg
+audio_files/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Windows reserved names
+nul
+NUL

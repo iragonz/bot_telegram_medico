@@ -1,0 +1,74 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-000000000051",
+    "data": [
+      {
+        "text": "me corté",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000052",
+    "data": [
+      {
+        "text": "tengo una herida",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000053",
+    "data": [
+      {
+        "text": "qué hago con un corte",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000054",
+    "data": [
+      {
+        "text": "primeros auxilios para heridas",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000055",
+    "data": [
+      {
+        "text": "cómo curar una herida",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000056",
+    "data": [
+      {
+        "text": "me hice un corte profundo",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  }
+]

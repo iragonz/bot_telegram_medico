@@ -1,0 +1,53 @@
+{
+  "id": "00000000-0000-0000-0000-000000000060",
+  "name": "sintoma.fiebre",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "sintoma.fiebre",
+      "affectedContexts": [
+        {
+          "name": "sintoma-fiebre-followup",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [
+        {
+          "id": "00000000-0000-0000-0000-000000000061",
+          "required": false,
+          "dataType": "@sys.number",
+          "name": "temperatura",
+          "value": "$temperatura",
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": [],
+          "isList": false
+        }
+      ],
+      "messages": [
+        {
+          "type": 0,
+          "lang": "es",
+          "speech": [
+            "Analizando síntomas de fiebre.",
+            "Consultando información sobre fiebre."
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": true,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

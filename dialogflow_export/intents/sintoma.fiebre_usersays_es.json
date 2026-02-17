@@ -1,0 +1,94 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-000000000062",
+    "data": [
+      {
+        "text": "tengo fiebre",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000063",
+    "data": [
+      {
+        "text": "tengo ",
+        "userDefined": false
+      },
+      {
+        "text": "38",
+        "alias": "temperatura",
+        "meta": "@sys.number",
+        "userDefined": false
+      },
+      {
+        "text": " de temperatura",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000064",
+    "data": [
+      {
+        "text": "me siento con calentura",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000065",
+    "data": [
+      {
+        "text": "qué hago si tengo fiebre",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000066",
+    "data": [
+      {
+        "text": "mi temperatura es ",
+        "userDefined": false
+      },
+      {
+        "text": "39",
+        "alias": "temperatura",
+        "meta": "@sys.number",
+        "userDefined": false
+      },
+      {
+        "text": " grados",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  },
+  {
+    "id": "00000000-0000-0000-0000-000000000067",
+    "data": [
+      {
+        "text": "cómo bajar la fiebre",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "updated": 0
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "id": "00000000-0000-0000-0000-000000000040",
+  "name": "primeros.auxilios.quemadura",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "primeros.auxilios.quemadura",
+      "affectedContexts": [
+        {
+          "name": "primeros-auxilios-followup",
+          "lifespan": 3
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": 0,
+          "lang": "es",
+          "speech": [
+            "Consultando protocolos de primeros auxilios para quemaduras.",
+            "Buscando información sobre tratamiento de quemaduras."
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": true,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

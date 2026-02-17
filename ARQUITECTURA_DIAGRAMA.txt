@@ -1,0 +1,514 @@
+═══════════════════════════════════════════════════════════════════════════════
+   DIAGRAMA DE ARQUITECTURA END-TO-END - ASISTENTE MÉDICO VIRTUAL
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           👤 USUARIO FINAL                                   │
+│                                                                              │
+│                     📱 Telegram App (Móvil/Desktop)                          │
+│                                                                              │
+│              Envía:                          Recibe:                         │
+│              • Mensajes texto                • Respuestas texto              │
+│              • Notas de voz 🎤               • Audios de voz 🔊              │
+│              • Comandos /start /help         • Respuestas multimedia        │
+└──────────────────────────┬──────────────────────────────────────────────────┘
+                           │
+                           │ HTTPS (Internet)
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         ☁️  TELEGRAM BOT API                                 │
+│                     (Infraestructura de Telegram)                            │
+│                                                                              │
+│              • Gestión de mensajes                                           │
+│              • Cola de actualizaciones                                       │
+│              • Webhook / Long Polling                                        │
+└──────────────────────────┬──────────────────────────────────────────────────┘
+                           │
+                           │ Webhook / Long Polling
+                           │
+                           ▼
+┌═════════════════════════════════════════════════════════════════════════════┐
+║                      🤖 TELEGRAM BOT HANDLER                                 ║
+║                     (telegram_bot.py - Python)                               ║
+║                                                                              ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  Message Router                                                     │    ║
+║  │  ────────────────                                                   │    ║
+║  │  • TextMessageHandler  ──────────────────┐                         │    ║
+║  │  • VoiceMessageHandler ──────────┐       │                         │    ║
+║  │  • CommandHandler (/start, /help)│       │                         │    ║
+║  └────────────────────────────────┬─│───────│─────────────────────────┘    ║
+║                                   │ │       │                               ║
+║         ┌─────────────────────────┘ │       │                               ║
+║         │                           │       │                               ║
+║         ▼                           ▼       │                               ║
+║  ┌──────────────┐           ┌──────────────┐│                               ║
+║  │  📝 TEXT     │           │  🎤 VOICE    ││                               ║
+║  │  PROCESSING  │           │  PROCESSING  ││                               ║
+║  └──────┬───────┘           └──────┬───────┘│                               ║
+║         │                          │        │                               ║
+║         │                          ▼        │                               ║
+║         │                   ┌──────────────────────┐                        ║
+║         │                   │  VOICE SERVICES      │                        ║
+║         │                   │  (voice_services.py) │                        ║
+║         │                   │                      │                        ║
+║         │                   │  ┌────────────────┐ │                        ║
+║         │                   │  │ Whisper (STT)  │ │                        ║
+║         │                   │  │ Audio → Text   │ │                        ║
+║         │                   │  └────────┬───────┘ │                        ║
+║         │                   │           │         │                        ║
+║         │                   │           ▼         │                        ║
+║         │                   │  Transcribed Text   │                        ║
+║         │                   └──────────┬──────────┘                        ║
+║         │                              │                                    ║
+║         └──────────────────────────────┴────┐                               ║
+║                                             │                               ║
+║                                             ▼                               ║
+║                                    ┌────────────────┐                       ║
+║                                    │  User Query    │                       ║
+║                                    │  (Texto)       │                       ║
+║                                    └────────┬───────┘                       ║
+╚═════════════════════════════════════════════╬═══════════════════════════════╝
+                                              ║
+                    ┌─────────────────────────┴─────────────────────────┐
+                    │                                                    │
+                    │  Opción A: Con Dialogflow                          │
+                    │            (NLU Avanzado)                          │
+                    ▼                                                    │
+┌═════════════════════════════════════════════════════════════════════════════┐
+║                        🧠 DIALOGFLOW ES (Google Cloud)                       ║
+║                                                                              ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  INTENT CLASSIFICATION ENGINE                                      │    ║
+║  │  ────────────────────────────────                                  │    ║
+║  │                                                                     │    ║
+║  │  User Query: "¿Cuál es la dosis de paracetamol?"                   │    ║
+║  │          ↓                                                          │    ║
+║  │  Intent Matching:                                                   │    ║
+║  │    → consulta.dosis (confidence: 0.95)                              │    ║
+║  │                                                                     │    ║
+║  │  Training Phrases Matched:                                          │    ║
+║  │    • "¿Cuál es la dosis de @medicamento?"                           │    ║
+║  │    • "¿Cuánto @medicamento debo tomar?"                             │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+║                                    │                                         ║
+║                                    ▼                                         ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  ENTITY EXTRACTION                                                  │    ║
+║  │  ─────────────────                                                  │    ║
+║  │                                                                     │    ║
+║  │  Custom Entities:                                                   │    ║
+║  │    @medicamento = "paracetamol"  ✓                                  │    ║
+║  │                                                                     │    ║
+║  │  System Entities:                                                   │    ║
+║  │    @sys.number = (ninguno)                                          │    ║
+║  │                                                                     │    ║
+║  │  Regex Entities (si aplica):                                        │    ║
+║  │    @codigo_postal = (ninguno)                                       │    ║
+║  │    @email = (ninguno)                                               │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+║                                    │                                         ║
+║                                    ▼                                         ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  CONTEXT MANAGEMENT                                                 │    ║
+║  │  ──────────────────                                                 │    ║
+║  │                                                                     │    ║
+║  │  Input Contexts:                                                    │    ║
+║  │    (ninguno - es primera query)                                     │    ║
+║  │                                                                     │    ║
+║  │  Output Contexts (activados):                                       │    ║
+║  │    • medicamento-actual (lifespan: 5)                               │    ║
+║  │      └─ parameters: {medicamento: "paracetamol"}                    │    ║
+║  │    • espera-confirmacion (lifespan: 2)                              │    ║
+║  │                                                                     │    ║
+║  │  Permite follow-ups:                                                │    ║
+║  │    Usuario: "¿Y los efectos secundarios?"                           │    ║
+║  │    → Reutiliza "paracetamol" del contexto                           │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+║                                    │                                         ║
+║                                    ▼                                         ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  WEBHOOK CALL                                                       │    ║
+║  │  ────────────                                                       │    ║
+║  │                                                                     │    ║
+║  │  POST https://tu-servidor.ngrok.io/webhook                          │    ║
+║  │                                                                     │    ║
+║  │  Body (JSON):                                                       │    ║
+║  │  {                                                                  │    ║
+║  │    "queryResult": {                                                 │    ║
+║  │      "queryText": "¿Cuál es la dosis de paracetamol?",              │    ║
+║  │      "intent": {"displayName": "consulta.dosis"},                   │    ║
+║  │      "parameters": {"medicamento": "paracetamol"},                  │    ║
+║  │      "outputContexts": [...]                                        │    ║
+║  │    }                                                                │    ║
+║  │  }                                                                  │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+╚═════════════════════════════════════╬═══════════════════════════════════════╝
+                                      ║
+                                      ▼
+┌═════════════════════════════════════════════════════════════════════════════┐
+║                       🌐 WEBHOOK SERVER (Flask)                              ║
+║                        (webhook_server.py)                                   ║
+║                                                                              ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  ENDPOINTS                                                          │    ║
+║  │  ─────────                                                          │    ║
+║  │  POST /webhook     ← Dialogflow requests                            │    ║
+║  │  GET  /health      ← Health check                                   │    ║
+║  │  POST /test-rag    ← Direct RAG testing                             │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+║                                    │                                         ║
+║                                    ▼                                         ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  INTENT ROUTER                                                      │    ║
+║  │  ─────────────                                                      │    ║
+║  │                                                                     │    ║
+║  │  consulta.medicamento    → handle_medication_info()                 │    ║
+║  │  consulta.dosis          → handle_medication_info()                 │    ║
+║  │  consulta.sintomas       → handle_symptoms()                        │    ║
+║  │  consulta.primeros.aux   → handle_first_aid()                       │    ║
+║  │  (default)               → handle_medical_query()                   │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+║                                    │                                         ║
+║                                    ▼                                         ║
+║                            Intent-specific handler                           ║
+╚═════════════════════════════════════╬═══════════════════════════════════════╝
+                                      ║
+                                      ▼
+┌═════════════════════════════════════════════════════════════════════════════┐
+║                          🔍 RAG PIPELINE                                     ║
+║                         (rag_pipeline.py)                                    ║
+║                                                                              ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  FASE 1: RETRIEVAL (Recuperación)                                  │    ║
+║  │  ═════════════════════════════════                                  │    ║
+║  │                                                                     │    ║
+║  │  Query: "¿Cuál es la dosis de paracetamol?"                         │    ║
+║  │                                                                     │    ║
+║  │  1️⃣  Query Embedding:                                              │    ║
+║  │     Model: paraphrase-multilingual-MiniLM-L12-v2                    │    ║
+║  │     Input: "¿Cuál es la dosis de paracetamol?"                      │    ║
+║  │     Output: Vector[384 dims] = [0.23, -0.45, 0.67, ...]             │    ║
+║  │                                                                     │    ║
+║  │  2️⃣  Semantic Search (ChromaDB):                                   │    ║
+║  │     ┌─────────────────────────────────────────────┐                │    ║
+║  │     │  Vector Database Query                      │                │    ║
+║  │     │  ──────────────────────                     │                │    ║
+║  │     │  Distance metric: Cosine Similarity         │                │    ║
+║  │     │  Top-K: 3                                   │                │    ║
+║  │     │  Threshold: 0.7                             │                │    ║
+║  │     │                                             │                │    ║
+║  │     │  Results:                                   │                │    ║
+║  │     │  ┌──────────────────────────────────────┐  │                │    ║
+║  │     │  │ Chunk 1 (similarity: 0.92)           │  │                │    ║
+║  │     │  │ Source: paracetamol_prospecto.pdf    │  │                │    ║
+║  │     │  │ Text: "DOSIS: Adultos 500-1000mg..." │  │                │    ║
+║  │     │  └──────────────────────────────────────┘  │                │    ║
+║  │     │  ┌──────────────────────────────────────┐  │                │    ║
+║  │     │  │ Chunk 2 (similarity: 0.88)           │  │                │    ║
+║  │     │  │ Source: analgésicos_guía.pdf         │  │                │    ║
+║  │     │  │ Text: "Paracetamol: máx 4g/día..."   │  │                │    ║
+║  │     │  └──────────────────────────────────────┘  │                │    ║
+║  │     │  ┌──────────────────────────────────────┐  │                │    ║
+║  │     │  │ Chunk 3 (similarity: 0.81)           │  │                │    ║
+║  │     │  │ Source: medicamentos_comunes.pdf     │  │                │    ║
+║  │     │  │ Text: "Administración cada 6-8h..."  │  │                │    ║
+║  │     │  └──────────────────────────────────────┘  │                │    ║
+║  │     └─────────────────────────────────────────────┘                │    ║
+║  │                                                                     │    ║
+║  │  3️⃣  Context Building:                                             │    ║
+║  │     Combina los 3 chunks en contexto unificado                      │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+║                                    │                                         ║
+║                                    ▼                                         ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  FASE 2: AUGMENTATION (Aumentación)                                │    ║
+║  │  ═══════════════════════════════════                                │    ║
+║  │                                                                     │    ║
+║  │  1️⃣  Validate Context:                                             │    ║
+║  │     has_context = True ✓                                            │    ║
+║  │     num_docs = 3                                                    │    ║
+║  │     avg_similarity = 0.87                                           │    ║
+║  │                                                                     │    ║
+║  │  2️⃣  Build Prompt:                                                 │    ║
+║  │     ┌─────────────────────────────────────────────┐                │    ║
+║  │     │ PROMPT TEMPLATE                             │                │    ║
+║  │     │                                             │                │    ║
+║  │     │ Eres un asistente médico virtual...        │                │    ║
+║  │     │                                             │                │    ║
+║  │     │ **CONTEXTO DE LA BASE DE CONOCIMIENTO:**   │                │    ║
+║  │     │ [Fuente 1: paracetamol_prospecto.pdf]      │                │    ║
+║  │     │ DOSIS: Adultos 500-1000mg cada 6-8h...     │                │    ║
+║  │     │ [Fuente 2: analgésicos_guía.pdf]           │                │    ║
+║  │     │ Paracetamol: máx 4g/día, dividido...       │                │    ║
+║  │     │ [Fuente 3: medicamentos_comunes.pdf]       │                │    ║
+║  │     │ Administración cada 6-8 horas...           │                │    ║
+║  │     │                                             │                │    ║
+║  │     │ **PREGUNTA DEL USUARIO:**                  │                │    ║
+║  │     │ ¿Cuál es la dosis de paracetamol?          │                │    ║
+║  │     │                                             │                │    ║
+║  │     │ **TU RESPUESTA:**                           │                │    ║
+║  │     └─────────────────────────────────────────────┘                │    ║
+║  │                                                                     │    ║
+║  │  3️⃣  Safety Guards:                                                │    ║
+║  │     ✓ Tiene contexto válido                                         │    ║
+║  │     ✓ Similitud > threshold                                         │    ║
+║  │     → Proceder con generación                                       │    ║
+║  └─────────────────────────────────┬───────────────────────────────────┘    ║
+║                                    │                                         ║
+║                                    ▼                                         ║
+║  ┌────────────────────────────────────────────────────────────────────┐    ║
+║  │  FASE 3: GENERATION (Generación)                                   │    ║
+║  │  ════════════════════════════════                                   │    ║
+║  │                                                                     │    ║
+║  │  ┌──────────────────────────────────────────────────────────────┐ │    ║
+║  │  │                                                               │ │    ║
+║  │  │         ✨ GEMINI 2.5 FLASH LLM ✨                            │ │    ║
+║  │  │            (Google AI Studio)                                 │ │    ║
+║  │  │                                                               │ │    ║
+║  │  │  Config:                                                      │ │    ║
+║  │  │  ┌────────────────────────────────────────┐                  │ │    ║
+║  │  │  │ temperature: 0.7                       │                  │ │    ║
+║  │  │  │ top_p: 0.95                            │                  │ │    ║
+║  │  │  │ top_k: 40                              │                  │ │    ║
+║  │  │  │ max_output_tokens: 1024                │                  │ │    ║
+║  │  │  └────────────────────────────────────────┘                  │ │    ║
+║  │  │                                                               │ │    ║
+║  │  │  Input: Augmented Prompt (contexto + query)                  │ │    ║
+║  │  │           ↓                                                   │ │    ║
+║  │  │     [LLM Processing]                                          │ │    ║
+║  │  │           ↓                                                   │ │    ║
+║  │  │  Output (Generated Response):                                 │ │    ║
+║  │  │  ┌────────────────────────────────────────┐                  │ │    ║
+║  │  │  │ La dosis recomendada de paracetamol    │                  │ │    ║
+║  │  │  │ para adultos es:                       │                  │ │    ║
+║  │  │  │                                        │                  │ │    ║
+║  │  │  │ • 500-1000 mg cada 6-8 horas           │                  │ │    ║
+║  │  │  │ • Dosis máxima diaria: 4 gramos (4000mg│                  │ │    ║
+║  │  │  │                                        │                  │ │    ║
+║  │  │  │ Recomendaciones:                       │                  │ │    ║
+║  │  │  │ - No exceder la dosis máxima           │                  │ │    ║
+║  │  │  │ - Tomar con alimentos si hay molestias │                  │ │    ║
+║  │  │  │ - Consultar médico si persiste > 3 días│                  │ │    ║
+║  │  │  │                                        │                  │ │    ║
+║  │  │  │ ⚠️ Importante: Esta información es     │                  │ │    ║
+║  │  │  │ orientativa. Consulta a un profesional │                  │ │    ║
+║  │  │  │ de la salud para tu caso específico.   │                  │ │    ║
+║  │  │  └────────────────────────────────────────┘                  │ │    ║
+║  │  │                                                               │ │    ║
+║  │  └───────────────────────────────────────────────────────────────┘ │    ║
+║  │                                                                     │    ║
+║  │  Result Package:                                                    │    ║
+║  │  {                                                                  │    ║
+║  │    "query": "¿Cuál es la dosis de paracetamol?",                    │    ║
+║  │    "response": "La dosis recomendada...",                           │    ║
+║  │    "has_context": true,                                             │    ║
+║  │    "retrieved_documents_count": 3,                                  │    ║
+║  │    "sources": ["paracetamol_prospecto.pdf", ...]                    │    ║
+║  │  }                                                                  │    ║
+║  └─────────────────────────────────────────────────────────────────────┘    ║
+╚═════════════════════════════════════╬═══════════════════════════════════════╝
+                                      ║
+                                      ║ Respuesta generada
+                                      ▼
+                          ┌─────────────────────┐
+                          │  Webhook Server     │
+                          │  Devuelve JSON      │
+                          └──────────┬──────────┘
+                                     │
+                  ┌──────────────────┴──────────────────┐
+                  │                                     │
+                  ▼                                     ▼
+         ┌────────────────┐                  ┌────────────────┐
+         │  Dialogflow    │                  │  Direct to Bot │
+         │  Response      │                  │  (sin Dialog.) │
+         └────────┬───────┘                  └────────┬───────┘
+                  │                                   │
+                  └───────────────┬───────────────────┘
+                                  │
+                                  ▼
+                      ┌──────────────────────┐
+                      │  Telegram Bot        │
+                      │  Recibe respuesta    │
+                      └──────────┬───────────┘
+                                 │
+                 ┌───────────────┴───────────────┐
+                 │                               │
+                 ▼                               ▼
+      ┌──────────────────┐           ┌──────────────────┐
+      │  Texto Response  │           │  Voice Response  │
+      │                  │           │                  │
+      │  Envía texto al  │           │  pyttsx3 (TTS):  │
+      │  usuario         │           │  Texto → Audio   │
+      │                  │           │                  │
+      │                  │           │  Envía .wav al   │
+      │                  │           │  usuario         │
+      └──────────────────┘           └──────────────────┘
+                 │                               │
+                 └───────────────┬───────────────┘
+                                 │
+                                 ▼
+                      ┌──────────────────────┐
+                      │  Telegram API        │
+                      │  Entrega mensaje     │
+                      └──────────┬───────────┘
+                                 │
+                                 ▼
+                      ┌──────────────────────┐
+                      │  👤 USUARIO          │
+                      │  Recibe:             │
+                      │  • Texto ✓           │
+                      │  • Audio 🔊 (voz)    │
+                      └──────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+   PIPELINE OFFLINE: CONSTRUCCIÓN DE BASE DE CONOCIMIENTO
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  📁 DOCUMENTOS FUENTE                                                        │
+│  ──────────────────────                                                      │
+│                                                                              │
+│  documents/                                                                  │
+│  ├── paracetamol_prospecto.pdf                                              │
+│  ├── ibuprofeno_ficha_tecnica.pdf                                           │
+│  ├── primeros_auxilios_guia.pdf                                             │
+│  ├── medicamentos_comunes.jpg                                               │
+│  └── sintomas_tratamientos.png                                              │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │
+                                   │ python ocr_processor.py
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  🔍 OCR PROCESSING (Tesseract)                                               │
+│  ─────────────────────────────────                                           │
+│                                                                              │
+│  Para cada documento:                                                        │
+│                                                                              │
+│  1️⃣  PDF → Imágenes (pdf2image):                                           │
+│     ┌────────────────────────┐                                              │
+│     │  PDF Page 1 → Image 1  │ DPI: 300                                     │
+│     │  PDF Page 2 → Image 2  │                                              │
+│     │  ...                   │                                              │
+│     └────────────────────────┘                                              │
+│                                                                              │
+│  2️⃣  OCR con Tesseract (--lang spa --psm 3):                               │
+│     ┌──────────────────────────────────────────────┐                        │
+│     │  PARACETAMOL                                 │                        │
+│     │  COMPRIMIDOS 500 mg                          │                        │
+│     │                                              │                        │
+│     │  COMPOSICIÓN:                                │                        │
+│     │  Cada comprimido contiene 500 mg de          │                        │
+│     │  paracetamol...                              │                        │
+│     │                                              │                        │
+│     │  DOSIS:                                      │                        │
+│     │  Adultos: 500-1000 mg cada 6-8 horas...      │                        │
+│     └──────────────────────────────────────────────┘                        │
+│                                                                              │
+│  3️⃣  Limpieza de Texto:                                                    │
+│     • Normalizar espacios: "texto   con   espacios" → "texto con espacios"  │
+│     • Eliminar caracteres especiales raros                                   │
+│     • Normalizar saltos de línea                                            │
+│                                                                              │
+│  4️⃣  Extracción de Entidades con Regex:                                    │
+│     ┌────────────────────────────────────────────────────┐                  │
+│     │  Pattern: r'(?i)(paracetamol|ibuprofeno|...)'      │                  │
+│     │  Matches: ['paracetamol']                          │                  │
+│     │                                                    │                  │
+│     │  Pattern: r'\d+\s*(mg|g|ml|mcg)'                   │                  │
+│     │  Matches: ['500 mg', '1000 mg']                    │                  │
+│     │                                                    │                  │
+│     │  Pattern: r'cada\s+\d+\s+(horas|días)'             │                  │
+│     │  Matches: ['cada 6-8 horas']                       │                  │
+│     └────────────────────────────────────────────────────┘                  │
+│                                                                              │
+│  5️⃣  Guardar Resultado:                                                    │
+│     processed_documents/paracetamol_prospecto_processed.json                 │
+│     {                                                                        │
+│       "filename": "paracetamol_prospecto.pdf",                               │
+│       "cleaned_text": "PARACETAMOL COMPRIMIDOS 500 mg...",                   │
+│       "entities": {                                                          │
+│         "medicamento": ["paracetamol"],                                      │
+│         "dosis": ["500 mg", "1000 mg"],                                      │
+│         "frecuencia": ["cada 6-8 horas"]                                     │
+│       }                                                                      │
+│     }                                                                        │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   │
+                                   │ python vector_db_ingestion.py
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  📊 VECTOR DB INGESTION (ChromaDB)                                           │
+│  ──────────────────────────────────                                          │
+│                                                                              │
+│  1️⃣  Text Chunking (500 palabras, overlap 50):                             │
+│     ┌──────────────────────────────────────────────────┐                    │
+│     │  Chunk 0:                                        │                    │
+│     │  "PARACETAMOL COMPRIMIDOS 500 mg                 │                    │
+│     │   COMPOSICIÓN: Cada comprimido contiene...       │                    │
+│     │   [palabras 0-500]"                              │                    │
+│     ├──────────────────────────────────────────────────┤                    │
+│     │  Chunk 1:                                        │                    │
+│     │  "[overlap últimas 50 palabras chunk 0]          │                    │
+│     │   DOSIS: Adultos 500-1000 mg cada 6-8h...        │                    │
+│     │   [palabras 450-950]"                            │                    │
+│     └──────────────────────────────────────────────────┘                    │
+│                                                                              │
+│  2️⃣  Embedding Generation:                                                 │
+│     Model: paraphrase-multilingual-MiniLM-L12-v2                             │
+│     ┌──────────────────────────────────────────────────┐                    │
+│     │  Chunk 0 text                                    │                    │
+│     │      ↓                                           │                    │
+│     │  [Sentence Transformer]                          │                    │
+│     │      ↓                                           │                    │
+│     │  Vector[384] = [0.23, -0.45, 0.67, 0.12, ...]    │                    │
+│     └──────────────────────────────────────────────────┘                    │
+│                                                                              │
+│  3️⃣  ChromaDB Storage:                                                     │
+│     ┌──────────────────────────────────────────────────────────────┐        │
+│     │  Collection: medical_knowledge                               │        │
+│     │                                                              │        │
+│     │  Document ID: paracetamol_prospecto.pdf_0_1234567890         │        │
+│     │  ├─ embedding: [0.23, -0.45, 0.67, ...]  (384 dims)          │        │
+│     │  ├─ document: "PARACETAMOL COMPRIMIDOS 500mg..."             │        │
+│     │  └─ metadata:                                                │        │
+│     │     ├─ source: "paracetamol_prospecto.pdf"                   │        │
+│     │     ├─ chunk_index: 0                                        │        │
+│     │     ├─ total_chunks: 2                                       │        │
+│     │     ├─ entity_medicamento: "paracetamol"                     │        │
+│     │     ├─ entity_dosis: "500 mg,1000 mg"                        │        │
+│     │     ├─ file_type: ".pdf"                                     │        │
+│     │     └─ processed_at: "2024-01-15T10:30:00"                   │        │
+│     │                                                              │        │
+│     │  [... más documentos similares ...]                          │        │
+│     └──────────────────────────────────────────────────────────────┘        │
+│                                                                              │
+│  ✓ Base de conocimiento lista para búsqueda semántica                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+   TECNOLOGÍAS Y COMPONENTES CLAVE
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 STACK COMPLETO:
+
+┌────────────────────┬──────────────────┬─────────────────────────────────┐
+│  Componente        │  Tecnología      │  Propósito                      │
+├────────────────────┼──────────────────┼─────────────────────────────────┤
+│  NLU               │  Dialogflow ES   │  Intent + Entity + Context      │
+│  LLM               │  Gemini 2.5      │  Generación de respuestas       │
+│  Vector DB         │  ChromaDB        │  Búsqueda semántica             │
+│  Embeddings        │  sentence-transf.│  Vectorización multilingüe      │
+│  OCR               │  Tesseract       │  Extracción de texto            │
+│  STT               │  Whisper         │  Voz → Texto                    │
+│  TTS               │  pyttsx3         │  Texto → Voz                    │
+│  Messenger         │  Telegram        │  Interfaz usuario               │
+│  Backend           │  Flask + Python  │  Webhook server                 │
+│  Regex             │  Python re       │  Entity extraction              │
+│  Cloud             │  Google Cloud    │  Dialogflow + Gemini            │
+└────────────────────┴──────────────────┴─────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
