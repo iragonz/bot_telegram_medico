@@ -1,0 +1,35 @@
+{
+  "id": "default-fallback-intent-001",
+  "name": "Default Fallback Intent",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "lang": "es",
+          "condition": "",
+          "speech": [
+            "Lo siento, no entend\u00ed bien tu pregunta.\n\nPuedes preguntarme sobre:\n\u2022 \"\u00bfCu\u00e1l es la dosis de paracetamol?\"\n\u2022 \"\u00bfC\u00f3mo tratar una fiebre?\"\n\u2022 \"\u00bfQu\u00e9 hacer en caso de quemadura?\"\n\u2022 \"Informaci\u00f3n sobre ibuprofeno\"\n\n\u00bfPuedes reformular tu pregunta?",
+            "No he podido entender tu consulta. Intenta preguntar sobre medicamentos, s\u00edntomas o primeros auxilios.",
+            "Disculpa, no tengo informaci\u00f3n sobre eso. Puedo ayudarte con medicamentos comunes, s\u00edntomas o primeros auxilios. \u00bfEn qu\u00e9 te puedo ayudar?"
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": true,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

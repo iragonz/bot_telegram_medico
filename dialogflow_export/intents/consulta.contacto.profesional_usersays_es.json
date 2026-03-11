@@ -1,0 +1,87 @@
+[
+  {
+    "id": "usersays-contacto-001",
+    "data": [
+      { "text": "Necesito un m\u00e9dico", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-contacto-002",
+    "data": [
+      { "text": "Quiero contactar con un profesional de salud", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-contacto-003",
+    "data": [
+      { "text": "Mi c\u00f3digo postal es ", "userDefined": false },
+      { "text": "28001", "alias": "codigo_postal", "meta": "@codigo_postal", "userDefined": true }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-contacto-004",
+    "data": [
+      { "text": "Mi tel\u00e9fono es ", "userDefined": false },
+      { "text": "+34 612 345 678", "alias": "telefono", "meta": "@numero_telefono", "userDefined": true }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-contacto-005",
+    "data": [
+      { "text": "Mi email es ", "userDefined": false },
+      { "text": "paciente@email.com", "alias": "email", "meta": "@email_contacto", "userDefined": true }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-contacto-006",
+    "data": [
+      { "text": "\u00bfD\u00f3nde hay un hospital cerca de ", "userDefined": false },
+      { "text": "41001", "alias": "codigo_postal", "meta": "@codigo_postal", "userDefined": true },
+      { "text": "?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-contacto-007",
+    "data": [
+      { "text": "Busco un doctor", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-contacto-008",
+    "data": [
+      { "text": "\u00bfCu\u00e1l es el tel\u00e9fono de emergencias?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  }
+]

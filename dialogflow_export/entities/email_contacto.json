@@ -1,0 +1,9 @@
+{
+  "id": "entity-email-contacto-001",
+  "name": "email_contacto",
+  "isOverridable": true,
+  "isEnum": false,
+  "isRegexp": true,
+  "automatedExpansion": false,
+  "allowFuzzyExtraction": false
+}

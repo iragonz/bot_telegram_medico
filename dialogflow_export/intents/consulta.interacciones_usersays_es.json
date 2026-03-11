@@ -1,0 +1,74 @@
+[
+  {
+    "id": "usersays-interacciones-001",
+    "data": [
+      { "text": "\u00bfPuedo tomar ", "userDefined": false },
+      { "text": "paracetamol", "alias": "medicamento1", "meta": "@medicamento", "userDefined": true },
+      { "text": " con ", "userDefined": false },
+      { "text": "ibuprofeno", "alias": "medicamento2", "meta": "@medicamento", "userDefined": true },
+      { "text": "?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-interacciones-002",
+    "data": [
+      { "text": "Interacciones de ", "userDefined": false },
+      { "text": "ibuprofeno", "alias": "medicamento1", "meta": "@medicamento", "userDefined": true }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-interacciones-003",
+    "data": [
+      { "text": "\u00bfQu\u00e9 medicamentos no debo mezclar con ", "userDefined": false },
+      { "text": "aspirina", "alias": "medicamento1", "meta": "@medicamento", "userDefined": true },
+      { "text": "?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-interacciones-004",
+    "data": [
+      { "text": "\u00bfEs seguro combinar ", "userDefined": false },
+      { "text": "omeprazol", "alias": "medicamento1", "meta": "@medicamento", "userDefined": true },
+      { "text": " y ", "userDefined": false },
+      { "text": "amoxicilina", "alias": "medicamento2", "meta": "@medicamento", "userDefined": true },
+      { "text": "?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-interacciones-005",
+    "data": [
+      { "text": "Contraindicaciones del ", "userDefined": false },
+      { "text": "paracetamol", "alias": "medicamento1", "meta": "@medicamento", "userDefined": true }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-interacciones-006",
+    "data": [
+      { "text": "\u00bfPuedo mezclar medicamentos?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  }
+]

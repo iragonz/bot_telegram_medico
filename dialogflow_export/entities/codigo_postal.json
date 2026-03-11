@@ -1,0 +1,9 @@
+{
+  "id": "entity-codigo-postal-001",
+  "name": "codigo_postal",
+  "isOverridable": true,
+  "isEnum": false,
+  "isRegexp": true,
+  "automatedExpansion": false,
+  "allowFuzzyExtraction": false
+}

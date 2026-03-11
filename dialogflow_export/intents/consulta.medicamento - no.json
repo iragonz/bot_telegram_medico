@@ -1,0 +1,36 @@
+{
+  "id": "consulta-medicamento-no-001",
+  "name": "consulta.medicamento - no",
+  "auto": true,
+  "contexts": ["consulta-medicamento-followup"],
+  "responses": [
+    {
+      "resetContexts": true,
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "lang": "es",
+          "condition": "",
+          "speech": [
+            "De acuerdo. \u00bfHay algo m\u00e1s en lo que pueda ayudarte?",
+            "Entendido. Si tienes otra pregunta, no dudes en hacerla.",
+            "Perfecto. Estoy aqu\u00ed si necesitas m\u00e1s informaci\u00f3n m\u00e9dica."
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": [],
+  "parentId": "consulta-medicamento-001"
+}

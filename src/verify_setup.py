@@ -197,8 +197,7 @@ def verify_api_connections():
             async def test_bot():
                 return await bot.get_me()
 
-            loop = asyncio.get_event_loop()
-            bot_info = loop.run_until_complete(test_bot())
+            bot_info = asyncio.run(test_bot())
 
             telegram_ok = True
             telegram_msg = f"Conectado (@{bot_info.username})"

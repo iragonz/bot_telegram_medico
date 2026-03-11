@@ -19,19 +19,23 @@ from telegram.ext import (
     filters
 )
 
-from google.cloud import dialogflow_v2 as dialogflow
+try:
+    from google.cloud import dialogflow_v2 as dialogflow
+except ImportError:
+    dialogflow = None
+
 from voice_services import VoiceInterface
 from rag_pipeline import RAGPipeline
 
 # Cargar variables de entorno
 load_dotenv()
 
-# Configurar logging
+# Configurar logging (con encoding utf-8 para Windows)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('logs/telegram_bot.log'),
+        logging.FileHandler('logs/telegram_bot.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -54,11 +58,16 @@ class MedicalAssistantBot:
         self.project_id = os.getenv('DIALOGFLOW_PROJECT_ID')
         self.session_client = None
 
-        if self.project_id:
+        if dialogflow is None:
+            logger.warning("google-cloud-dialogflow no instalado, usando RAG directo")
+        elif self.project_id and self.project_id != 'tu_project_id_aqui':
             credentials_path = os.getenv('GOOGLE_APPLICATION_CREDENTIALS')
             if credentials_path and os.path.exists(credentials_path):
-                self.session_client = dialogflow.SessionsClient()
-                logger.info("Dialogflow client inicializado")
+                try:
+                    self.session_client = dialogflow.SessionsClient()
+                    logger.info("Dialogflow client inicializado")
+                except Exception as e:
+                    logger.warning(f"Error inicializando Dialogflow: {e}, usando RAG directo")
             else:
                 logger.warning("Dialogflow credentials no encontradas, usando RAG directo")
         else:
@@ -68,7 +77,10 @@ class MedicalAssistantBot:
         self.voice_interface = VoiceInterface(whisper_model="base", tts_rate=150)
 
         # Inicializar RAG Pipeline (fallback si Dialogflow no está disponible)
-        self.rag_pipeline = RAGPipeline()
+        self.rag_pipeline = RAGPipeline(
+            top_k=int(os.getenv('TOP_K_RESULTS', 5)),
+            similarity_threshold=float(os.getenv('SIMILARITY_THRESHOLD', 0.3))
+        )
 
         # Directorio para archivos de audio
         self.audio_dir = Path("audio_files")

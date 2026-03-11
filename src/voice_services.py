@@ -4,6 +4,7 @@ Integración con Whisper (STT) y pyttsx3 (TTS) - Open Source
 """
 
 import os
+import time
 import logging
 import tempfile
 from pathlib import Path
@@ -11,15 +12,14 @@ from typing import Optional
 
 import whisper
 import pyttsx3
-import soundfile as sf
 import numpy as np
 
-# Configurar logging
+# Configurar logging (con encoding utf-8 para Windows)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('logs/voice_services.log'),
+        logging.FileHandler('logs/voice_services.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -185,7 +185,7 @@ class TextToSpeech:
         try:
             # Generar nombre de archivo si no se proporciona
             if not output_file:
-                timestamp = int(os.times().elapsed * 1000)
+                timestamp = int(time.time() * 1000)
                 output_file = f"audio_files/tts_output_{timestamp}.wav"
 
             # Crear directorio si no existe

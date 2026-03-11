@@ -1,0 +1,27 @@
+[
+  {
+    "id": "usersays-med-no-001",
+    "data": [{ "text": "No", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-no-002",
+    "data": [{ "text": "No, gracias", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-no-003",
+    "data": [{ "text": "No hace falta", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-no-004",
+    "data": [{ "text": "Eso es todo", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-no-005",
+    "data": [{ "text": "Nada m\u00e1s", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  }
+]

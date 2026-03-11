@@ -15,12 +15,12 @@ from rag_pipeline import RAGPipeline
 # Cargar variables de entorno
 load_dotenv()
 
-# Configurar logging
+# Configurar logging (con encoding utf-8 para Windows)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('logs/webhook.log'),
+        logging.FileHandler('logs/webhook.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -33,8 +33,8 @@ CORS(app)
 # Inicializar RAG Pipeline
 logger.info("Inicializando RAG Pipeline para webhook...")
 rag_pipeline = RAGPipeline(
-    top_k=int(os.getenv('TOP_K_RESULTS', 3)),
-    similarity_threshold=float(os.getenv('SIMILARITY_THRESHOLD', 0.7))
+    top_k=int(os.getenv('TOP_K_RESULTS', 5)),
+    similarity_threshold=float(os.getenv('SIMILARITY_THRESHOLD', 0.3))
 )
 
 
@@ -176,6 +176,63 @@ def handle_first_aid(parameters: dict) -> dict:
     return handle_medical_query(query, parameters)
 
 
+def handle_interactions(parameters: dict) -> dict:
+    """Maneja consultas sobre interacciones entre medicamentos"""
+    med1 = parameters.get('medicamento1', '')
+    med2 = parameters.get('medicamento2', '')
+
+    if med1 and med2:
+        query = f"Interacciones entre {med1} y {med2}. Contraindicaciones y precauciones"
+    elif med1:
+        query = f"Interacciones y contraindicaciones de {med1}"
+    else:
+        query = "Interacciones comunes entre medicamentos"
+
+    return handle_medical_query(query, parameters)
+
+
+def handle_storage(parameters: dict) -> dict:
+    """Maneja consultas sobre almacenamiento de medicamentos"""
+    medication = parameters.get('medicamento', '')
+
+    if medication:
+        query = f"Como almacenar y conservar {medication}. Temperatura y condiciones"
+    else:
+        query = "Como almacenar medicamentos correctamente"
+
+    return handle_medical_query(query, parameters)
+
+
+def handle_contact(parameters: dict) -> dict:
+    """Maneja consultas de contacto con profesionales"""
+    codigo_postal = parameters.get('codigo_postal', '')
+
+    response_text = """Para contactar con un profesional de salud:
+
+- Emergencias: 112
+- Salud 24h: 061
+- Consulta tu centro de salud mas cercano"""
+
+    if codigo_postal:
+        response_text += f"\n\nCodigo postal detectado: {codigo_postal}. Consulta el buscador de centros de salud de tu comunidad autonoma."
+
+    response_text += "\n\nRecuerda: ante una emergencia, llama siempre al 112."
+
+    return create_dialogflow_response(response_text)
+
+
+def handle_followup_yes(parameters: dict) -> dict:
+    """Maneja follow-up afirmativo - da mas informacion"""
+    return handle_medical_query("Dame mas detalles e informacion adicional", parameters)
+
+
+def handle_followup_no(parameters: dict = None) -> dict:
+    """Maneja follow-up negativo"""
+    return create_dialogflow_response(
+        "De acuerdo. Si tienes otra pregunta, no dudes en hacerla."
+    )
+
+
 # Mapeo de intenciones a handlers
 INTENT_HANDLERS = {
     'Default Welcome Intent': handle_greeting,
@@ -185,6 +242,17 @@ INTENT_HANDLERS = {
     'consulta.primeros.auxilios': handle_first_aid,
     'consulta.dosis': handle_medication_info,
     'consulta.efectos.secundarios': handle_medication_info,
+    'consulta.interacciones': handle_interactions,
+    'consulta.almacenamiento': handle_storage,
+    'consulta.contacto.profesional': handle_contact,
+    'consulta.medicamento - si': handle_followup_yes,
+    'consulta.medicamento - no': handle_followup_no,
+    'emergencia.detectar': handle_first_aid,
+    'informacion.diabetes': handle_medication_info,
+    'sintoma.fiebre': handle_symptoms,
+    'sintoma.dolor': handle_symptoms,
+    'primeros.auxilios.quemadura': handle_first_aid,
+    'primeros.auxilios.herida': handle_first_aid,
 }
 
 
@@ -210,7 +278,12 @@ def webhook():
         handler = INTENT_HANDLERS.get(intent)
 
         if handler:
-            response = handler(parameters) if handler != handle_greeting else handler()
+            # Handlers sin parametros
+            no_param_handlers = [handle_greeting, handle_fallback, handle_followup_no]
+            if handler in no_param_handlers:
+                response = handler()
+            else:
+                response = handler(parameters)
         else:
             # Si no hay handler específico, usar RAG general
             response = handle_medical_query(query_text, parameters)

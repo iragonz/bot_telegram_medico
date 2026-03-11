@@ -1,0 +1,83 @@
+{
+  "id": "consulta-contacto-profesional-001",
+  "name": "consulta.contacto.profesional",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "affectedContexts": [
+        {
+          "name": "consulta-contacto-followup",
+          "parameters": {},
+          "lifespan": 3
+        }
+      ],
+      "parameters": [
+        {
+          "id": "param-telefono",
+          "name": "telefono",
+          "required": false,
+          "dataType": "@numero_telefono",
+          "value": "$telefono",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "param-email",
+          "name": "email",
+          "required": false,
+          "dataType": "@email_contacto",
+          "value": "$email",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        },
+        {
+          "id": "param-codigo-postal",
+          "name": "codigo_postal",
+          "required": false,
+          "dataType": "@codigo_postal",
+          "value": "$codigo_postal",
+          "defaultValue": "",
+          "isList": false,
+          "prompts": [],
+          "promptMessages": [],
+          "noMatchPromptMessages": [],
+          "noInputPromptMessages": [],
+          "outputDialogContexts": []
+        }
+      ],
+      "messages": [
+        {
+          "type": "0",
+          "lang": "es",
+          "condition": "",
+          "speech": [
+            "Para contactar con un profesional de salud, te recomiendo:\n\n- Urgencias: Llama al 112\n- Salud 24h: 061\n- Consulta tu centro de salud m\u00e1s cercano\n\nSi tienes un c\u00f3digo postal, puedo orientarte sobre servicios en tu zona.",
+            "Si necesitas atenci\u00f3n m\u00e9dica profesional:\n\n- Emergencias: 112\n- Informaci\u00f3n sanitaria: 061\n- Consulta con tu m\u00e9dico de cabecera\n\n\u00bfPuedo ayudarte con algo m\u00e1s?"
+          ]
+        }
+      ],
+      "defaultResponsePlatforms": {},
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": true,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

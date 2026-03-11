@@ -1,0 +1,9 @@
+{
+  "id": "entity-numero-telefono-001",
+  "name": "numero_telefono",
+  "isOverridable": true,
+  "isEnum": false,
+  "isRegexp": true,
+  "automatedExpansion": false,
+  "allowFuzzyExtraction": false
+}

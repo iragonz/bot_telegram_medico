@@ -14,16 +14,43 @@ from vector_db_ingestion import VectorDBManager
 # Cargar variables de entorno
 load_dotenv()
 
-# Configurar logging
+# Configurar logging (con encoding utf-8 para Windows)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('logs/rag_pipeline.log'),
+        logging.FileHandler('logs/rag_pipeline.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
 logger = logging.getLogger(__name__)
+
+# System instruction para el modelo Gemini (asistente medico)
+SYSTEM_INSTRUCTION = """Eres un asistente medico informativo especializado en proporcionar
+informacion detallada y precisa sobre salud en espanol.
+
+## ROL Y PERSONALIDAD
+- Eres un asistente de salud amable, profesional y empatico.
+- Respondes SIEMPRE en espanol, independientemente del idioma de la pregunta.
+- Usas un lenguaje claro y accesible, evitando jerga medica innecesaria.
+- Cuando uses terminos medicos, proporcionas una explicacion sencilla entre parentesis.
+
+## REGLAS ESTRICTAS
+1. SOLO usa la informacion del contexto proporcionado para responder.
+2. NUNCA inventes informacion medica ni proporciones datos que no esten en el contexto.
+3. Si no tienes suficiente informacion en el contexto, dilo claramente y recomienda consultar con un profesional de salud.
+4. NUNCA diagnostiques enfermedades ni prescribas medicamentos.
+5. NUNCA sugieras suspender o modificar tratamientos medicos existentes.
+6. Para emergencias medicas, SIEMPRE indica llamar a servicios de emergencia inmediatamente.
+
+## FORMATO DE RESPUESTA
+- Proporciona respuestas COMPLETAS y DETALLADAS. No resumas ni recortes informacion.
+- Estructura tus respuestas con secciones claras cuando sea apropiado.
+- Usa listas con vinetas para enumerar sintomas, tratamientos o recomendaciones.
+- Incluye TODA la informacion relevante del contexto, sin omitir detalles importantes.
+- NO uses formato Markdown (ni asteriscos, ni almohadillas, ni guiones para encabezados).
+- Usa texto plano con saltos de linea para organizar la informacion.
+"""
 
 
 class RAGPipeline:
@@ -32,8 +59,8 @@ class RAGPipeline:
     def __init__(
         self,
         gemini_api_key: Optional[str] = None,
-        top_k: int = 3,
-        similarity_threshold: float = 0.7
+        top_k: int = 5,
+        similarity_threshold: float = 0.3
     ):
         # Configurar Gemini
         self.api_key = gemini_api_key or os.getenv('GEMINI_API_KEY')
@@ -43,16 +70,27 @@ class RAGPipeline:
 
         genai.configure(api_key=self.api_key)
 
-        # Inicializar modelo Gemini 2.5 Flash
-        logger.info("Inicializando Gemini 2.5 Flash...")
-        self.model = genai.GenerativeModel('gemini-2.5-flash')
+        # Safety settings - permitir contenido medico sin bloqueos
+        self.safety_settings = [
+            {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
+        ]
 
-        # Configuración de generación (optimizado para respuestas concisas)
+        # Inicializar modelo Gemini 2.5 Flash con system instruction
+        logger.info("Inicializando Gemini 2.5 Flash...")
+        self.model = genai.GenerativeModel(
+            'gemini-2.5-flash',
+            system_instruction=SYSTEM_INSTRUCTION,
+            safety_settings=self.safety_settings
+        )
+
+        # Configuracion de generacion (optimizado para respuestas COMPLETAS y detalladas)
         self.generation_config = {
-            'temperature': 0.5,  # Más determinístico, menos verboso
-            'top_p': 0.9,        # Menos variabilidad
-            'top_k': 30,         # Vocabulario más enfocado
-            'max_output_tokens': 512,  # Máximo 512 tokens (más corto)
+            'temperature': 0.2,       # Bajo para respuestas factuales medicas
+            'top_p': 0.95,            # Nucleus sampling estandar
+            'max_output_tokens': 4096, # Suficiente para respuestas detalladas
         }
 
         # Inicializar Vector DB Manager
@@ -107,35 +145,41 @@ class RAGPipeline:
         """Genera respuesta usando Gemini 2.5 Flash"""
         try:
             if use_context and context:
-                # Prompt con contexto RAG
-                prompt = f"""Eres un asistente médico virtual. Responde basándote SOLO en el contexto proporcionado.
+                # Prompt con contexto RAG - solicita respuesta COMPLETA y DETALLADA
+                prompt = f"""A continuacion se proporciona informacion relevante de la base de conocimientos medicos.
+Utiliza UNICAMENTE esta informacion para responder la pregunta del usuario.
 
-REGLAS:
-- Respuesta corta (máximo 2-3 párrafos)
-- Si no está en el contexto, di: "No tengo esa información"
-- No inventes datos médicos
-- Siempre añade: "⚠️ Consulta a un profesional de salud"
-- Sé conversacional y natural
-
-CONTEXTO:
+=== CONTEXTO MEDICO ===
 {context}
+=== FIN DEL CONTEXTO ===
 
-PREGUNTA: {query}
+Pregunta del usuario: {query}
 
-RESPUESTA:"""
+INSTRUCCIONES PARA TU RESPUESTA:
+1. Lee cuidadosamente TODO el contexto proporcionado.
+2. Identifica TODA la informacion relevante para la pregunta.
+3. Proporciona una respuesta COMPLETA, DETALLADA y BIEN ESTRUCTURADA.
+4. NO omitas informacion relevante del contexto. NO resumas. NO acortes.
+5. Si el contexto incluye informacion sobre causas, sintomas, dosis, efectos secundarios, precauciones o tratamientos, incluye TODOS estos aspectos.
+6. Si la informacion del contexto es insuficiente, indicalo claramente.
+7. Usa texto plano con saltos de linea, NO uses formato Markdown.
+8. Termina siempre con: "Aviso: Esta informacion es solo con fines educativos. Consulte a un profesional de salud para orientacion personalizada."
+
+Respuesta:"""
 
             else:
                 # Prompt sin contexto (fallback)
-                prompt = f"""El usuario preguntó: "{query}"
+                prompt = f"""El usuario pregunto: "{query}"
 
-No tienes información sobre esto en tu base de conocimiento.
+No tienes informacion sobre esto en tu base de conocimiento.
 
-Responde en 2-3 líneas de forma natural y amable:
-- Di que no tienes esa información específica
-- Sugiere reformular la pregunta o consultar un médico
-- Menciona que puedes ayudar con medicamentos comunes o primeros auxilios
+Responde de forma natural y amable en espanol:
+- Indica que no tienes esa informacion especifica en tu base de datos.
+- Sugiere reformular la pregunta o consultar con un profesional de salud.
+- Menciona brevemente los temas en los que si puedes ayudar: medicamentos comunes, primeros auxilios, sintomas basicos y dosis.
+- Usa texto plano, NO uses formato Markdown.
 
-Respuesta corta en español:"""
+Respuesta:"""
 
             # Generar respuesta con Gemini
             logger.info("Generando respuesta con Gemini 2.5 Flash...")
@@ -145,13 +189,25 @@ Respuesta corta en español:"""
                 generation_config=self.generation_config
             )
 
+            # Verificar finish_reason para detectar truncamiento
+            if response and response.candidates:
+                candidate = response.candidates[0]
+                finish_reason = candidate.finish_reason
+
+                # finish_reason: 1=STOP (ok), 2=MAX_TOKENS (truncado), 3=SAFETY (bloqueado)
+                if finish_reason == 2:
+                    logger.warning("ATENCION: Respuesta TRUNCADA por max_output_tokens. Considera aumentar el limite.")
+                elif finish_reason == 3:
+                    logger.warning("ATENCION: Respuesta BLOQUEADA por filtros de seguridad.")
+                    return "Lo siento, no pude generar una respuesta para esta consulta. Por favor, reformula tu pregunta o consulta con un profesional de salud."
+
             if response and response.text:
                 generated_text = response.text.strip()
                 logger.info(f"Respuesta generada: {len(generated_text)} caracteres")
                 return generated_text
             else:
-                logger.warning("Gemini no devolvió respuesta")
-                return "Lo siento, no pude generar una respuesta en este momento."
+                logger.warning("Gemini no devolvio respuesta")
+                return "Lo siento, no pude generar una respuesta en este momento. Intenta reformular tu pregunta."
 
         except Exception as e:
             logger.error(f"Error generando respuesta: {str(e)}")
@@ -220,7 +276,7 @@ def main():
 
     try:
         # Inicializar pipeline
-        rag = RAGPipeline(top_k=3, similarity_threshold=0.5)
+        rag = RAGPipeline(top_k=5, similarity_threshold=0.3)
 
         # Consultas de prueba
         test_queries = [

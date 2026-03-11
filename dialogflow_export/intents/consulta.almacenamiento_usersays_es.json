@@ -1,0 +1,69 @@
+[
+  {
+    "id": "usersays-almacenamiento-001",
+    "data": [
+      { "text": "\u00bfC\u00f3mo se guarda el ", "userDefined": false },
+      { "text": "paracetamol", "alias": "medicamento", "meta": "@medicamento", "userDefined": true },
+      { "text": "?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-almacenamiento-002",
+    "data": [
+      { "text": "\u00bfD\u00f3nde debo almacenar el ", "userDefined": false },
+      { "text": "ibuprofeno", "alias": "medicamento", "meta": "@medicamento", "userDefined": true },
+      { "text": "?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-almacenamiento-003",
+    "data": [
+      { "text": "Conservaci\u00f3n de ", "userDefined": false },
+      { "text": "insulina", "alias": "medicamento", "meta": "@medicamento", "userDefined": true }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-almacenamiento-004",
+    "data": [
+      { "text": "\u00bfNecesita refrigeraci\u00f3n la ", "userDefined": false },
+      { "text": "amoxicilina", "alias": "medicamento", "meta": "@medicamento", "userDefined": true },
+      { "text": "?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-almacenamiento-005",
+    "data": [
+      { "text": "\u00bfA qu\u00e9 temperatura se conserva el medicamento?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  },
+  {
+    "id": "usersays-almacenamiento-006",
+    "data": [
+      { "text": "\u00bfC\u00f3mo almacenar medicamentos correctamente?", "userDefined": false }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "es",
+    "updated": 0
+  }
+]

@@ -18,12 +18,12 @@ from dotenv import load_dotenv
 # Cargar variables de entorno
 load_dotenv()
 
-# Configurar logging
+# Configurar logging (con encoding utf-8 para Windows)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('logs/vector_db.log'),
+        logging.FileHandler('logs/vector_db.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -148,7 +148,7 @@ class VectorDBManager:
                     metadatas=metadatas
                 )
 
-                logger.info(f"✓ Documento '{filename}' ingested: {len(ids)} chunks")
+                logger.info(f"Documento '{filename}' ingested OK: {len(ids)} chunks")
                 return len(ids)
             else:
                 logger.warning(f"No se crearon chunks válidos para '{filename}'")
@@ -269,7 +269,7 @@ class VectorDBManager:
 
             self.collection = self.client.create_collection(
                 name=self.collection_name,
-                metadata={"description": "Base de conocimiento médico"}
+                metadata={"description": "Base de conocimiento médico", "hnsw:space": "cosine"}
             )
             logger.info(f"Colección '{self.collection_name}' recreada")
 

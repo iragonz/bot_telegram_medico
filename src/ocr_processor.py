@@ -15,12 +15,12 @@ import pytesseract
 from PIL import Image
 from pdf2image import convert_from_path
 
-# Configurar logging
+# Configurar logging (con encoding utf-8 para Windows)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('logs/ocr_processor.log'),
+        logging.FileHandler('logs/ocr_processor.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )

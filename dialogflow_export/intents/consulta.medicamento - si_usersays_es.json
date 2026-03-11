@@ -1,0 +1,27 @@
+[
+  {
+    "id": "usersays-med-si-001",
+    "data": [{ "text": "S\u00ed", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-si-002",
+    "data": [{ "text": "S\u00ed, cu\u00e9ntame m\u00e1s", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-si-003",
+    "data": [{ "text": "Claro", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-si-004",
+    "data": [{ "text": "Dame m\u00e1s informaci\u00f3n", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  },
+  {
+    "id": "usersays-med-si-005",
+    "data": [{ "text": "Por favor", "userDefined": false }],
+    "isTemplate": false, "count": 0, "lang": "es", "updated": 0
+  }
+]

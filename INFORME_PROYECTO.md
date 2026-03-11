@@ -170,7 +170,7 @@ Sin embargo, la información online puede ser:
 │  │  2. Semantic Search                                           │   │
 │  │     • Buscar en ChromaDB por similitud coseno                │   │
 │  │     • Top-K documentos (K=3)                                 │   │
-│  │     • Threshold de similitud (0.7)                           │   │
+│  │     • Threshold de similitud (0.3)                           │   │
 │  │                                                               │   │
 │  │  3. Context Extraction                                        │   │
 │  │     • Extraer textos relevantes + metadata                   │   │
@@ -241,7 +241,7 @@ Sin embargo, la información online puede ser:
 │  │           │                                                    │   │
 │  │           ▼                                                    │   │
 │  │  3. Text Chunking                                             │   │
-│  │     • Dividir texto en chunks de 500 palabras                 │   │
+│  │     • Dividir texto en chunks de 200 palabras                 │   │
 │  │     • Overlap de 50 palabras entre chunks                     │   │
 │  │     • Preservar coherencia semántica                          │   │
 │  │           │                                                    │   │
@@ -289,7 +289,7 @@ Sin embargo, la información online puede ser:
 5. RAG Pipeline ejecuta:
    a. RETRIEVAL:
       - Embedding de "¿Cuál es la dosis de paracetamol?"
-      - Busca en ChromaDB (similitud > 0.7)
+      - Busca en ChromaDB (similitud > 0.3)
       - Recupera Top-3 chunks relevantes
    b. AUGMENTATION:
       - Construye prompt con contexto recuperado
@@ -333,21 +333,23 @@ Sin embargo, la información online puede ser:
 
 #### A. Dialogflow ES Configuration
 
-**Intenciones (14 total):**
+**Intenciones (16 total = 12 custom + 2 follow-up + Welcome + Fallback):**
 1. Default Welcome Intent
 2. Default Fallback Intent
 3. consulta.medicamento
 4. consulta.dosis
 5. consulta.efectos.secundarios
-6. consulta.sintomas
-7. consulta.primeros.auxilios
-8. consulta.interacciones
-9. consulta.almacenamiento
-10. consulta.embarazo.lactancia
-11. consulta.edad.pediatrica
-12. consulta.horario.comidas
-13. consulta.medicamento.yes (follow-up)
-14. consulta.medicamento.no (follow-up)
+6. consulta.interacciones
+7. consulta.almacenamiento
+8. consulta.contacto.profesional
+9. primeros.auxilios.quemadura
+10. primeros.auxilios.herida
+11. sintoma.fiebre
+12. sintoma.dolor
+13. emergencia.detectar
+14. informacion.diabetes
+15. consulta.medicamento - si (follow-up)
+16. consulta.medicamento - no (follow-up)
 
 **Entidades:**
 - **Custom Entities:**
@@ -400,17 +402,18 @@ Sin embargo, la información online puede ser:
 - Index type: HNSW (Hierarchical Navigable Small World)
 
 **Retrieval Parameters:**
-- Top-K: 3 documentos
-- Similarity threshold: 0.7
-- Chunk size: 500 palabras
+- Top-K: 5 documentos
+- Similarity threshold: 0.3
+- Chunk size: 200 palabras
 - Chunk overlap: 50 palabras
 
 **LLM Generation:**
 - Modelo: Gemini 2.5 Flash
-- Temperature: 0.7 (balance creatividad/precisión)
-- Max tokens: 1024
+- Temperature: 0.2 (bajo para respuestas factuales medicas)
+- Max tokens: 4096
 - Top-P: 0.95
-- Top-K: 40
+- System instruction: prompt medico especializado
+- Safety settings: BLOCK_NONE (contenido medico sin filtrar)
 
 ---
 
@@ -598,7 +601,7 @@ Se usa comúnmente para:
 
 **Procesamiento:**
 1. RAG busca en base de conocimiento
-2. No encuentra documentos relevantes (similitud < 0.7)
+2. No encuentra documentos relevantes (similitud < 0.3)
 3. Gemini recibe prompt sin contexto
 
 **Output:**
@@ -797,6 +800,6 @@ El sistema resultante es un asistente médico virtual funcional que combina lo m
 
 ---
 
-**Fecha de entrega:** [Actualizar con fecha real]
-**Autor:** [Tu nombre]
-**Contacto:** [Tu email]
+**Fecha de entrega:** Febrero 2026
+**Autor:** Ivan Ragonz
+**Contacto:** iragonz (GitHub)
